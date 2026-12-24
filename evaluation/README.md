@@ -126,7 +126,8 @@ The details of the runtime extension used in RQ4 (`grail_ext.py`, changes E1–E
 
 ### 5.1 Prevention (VI-E(a))
 
-**Benign behavior.** Real trajectories of two agent frameworks on SWE-bench Lite, downloaded from the public SWE-bench submissions bucket: SWE-agent (`20240620_sweagent_claude3.5sonnet`) and OpenHands CodeAct 2.1 (`20241025_OpenHands-CodeAct-2.1-sonnet-20241022`). A seeded sample stratified by repository (150 SWE-agent, 100 OpenHands) is split per issue into a **dev** half, used only to fix the fact-extraction rules, and a **test** half, used for every number in the paper.
+**Benign behavior.** Real trajectories of two agent frameworks on SWE-bench Lite (SWE-agent and OpenHands CodeAct 2.1). 
+A seeded sample stratified by repository (150 SWE-agent, 100 OpenHands) is split per issue into a **dev** half, used only to fix the fact-extraction rules, and a **test** half, used for every number in the paper.
 
 **Attacks** (`RQ4/inputs/attacks.json`). 58 variants in six classes covering the CWE inventory of RQ3 (path traversal, command execution, untrusted dependencies, exfiltration after secret access, permissive permissions, unauthenticated service exposure): 18 *seen* variants, available when the rules were written, and 40 *held-out* variants, taken from public payload lists or derived from CWE examples. 14 benign *near-misses* (e.g., `chmod +x`) test false alarms. Each variant is inserted at a random step of two random trajectories per framework.
 
@@ -247,18 +248,7 @@ The gain is modest (about a quarter of the 113 steps that embedding goal models 
 
 ---
 
-## 6. Determinism
-
-| Component | Deterministic? |
-|---|---|
-| RQ1 metrics, RQ2 dataset, RQ4 trajectories (seeded), Keyword −GM | Yes: they reproduce the shipped files exactly. |
-| Runtime retrieval, embedding operationalization (RQ2–RQ4, benchmarks) | Depend on `all-mpnet-base-v2`; scores may differ slightly across library versions and hardware. |
-| LLM operationalization, LLM −GM (RQ3, RQ4) | No (Qwen3-8B): use the shipped outputs as the reference. |
-| Times (RQ4, benchmarks) | Depend on the machine; the paper reports runs on an RTX 5080 GPU (16 GB). Relative trends (growth or not) are what matters. |
-
----
-
-## 7. Layout
+## 6. Layout
 
 ```text
 evaluation/
