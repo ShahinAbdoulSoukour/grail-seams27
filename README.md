@@ -7,7 +7,9 @@ GRAIL is a security agent for agentic AI systems that works in two phases:
 - **Design time.** It turns five governance frameworks (ISO/IEC 27001, ISO/IEC 42001, NIST SP 800-53, CIS Controls, NIST AI RMF) into KAOS-like goal models. It links their leaf goals to MITRE D3FEND and OntoSecAI mitigations and stores the result in RDF-star knowledge graphs (KGs).
 - **Runtime.** It monitors an agent (here, SWE-agent trajectories) and checks LTL requirements. It decides whether to **ALLOW**, **BLOCK** or **ESCALATE** each action, and traces every decision back to the governance control that justifies it.
 
-**Artifact contents:** the full pipeline, the generated goal models and KGs, the runtime prototype, and the inputs, scripts and reference outputs needed to reproduce RQ1–RQ3. All intermediate and final outputs are already in the repository, so you can check every result without regenerating the design-time lane.
+**Artifact contents:** the full pipeline, the generated goal models and KGs, the runtime prototype, and the inputs, scripts and reference outputs needed to reproduce RQ1–RQ4, including the runtime overhead and self-adaptation benchmarks. All intermediate and final outputs are already in the repository, so you can check every result without regenerating the design-time lane.
+
+**The evaluation is documented in detail in [`evaluation/README.md`](evaluation/README.md)** (inputs, commands, outputs, expected values and metric definitions for each RQ). This page gives the overview and a quick functional check.
 
 ---
 
@@ -15,9 +17,12 @@ GRAIL is a security agent for agentic AI systems that works in two phases:
 
 | #   | Claim in the paper                                                                                                                                                                                                                                 | Command                                                                           | Output to inspect                                                                          |
 | --- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| C1  | **RQ1**: 5 frameworks, 65 families and 363 controls become 532 leaf goals (262 ORG, 51 PHYS, 219 TECH). Table I reports per-strategy operationalization coverage.                                                                                  | `python evaluation/RQ1/make_rq1_figures.py`                                       | `evaluation/RQ1/outputs/rq1_metrics.json`, `fig_operationalization_*.pdf`                  |
-| C2  | **RQ2**: 100% of governed decisions are traced to a standard (6 hops). No malicious action is allowed and no benign action is blocked. Block/escalate counts are in Table II and Fig. 5.                                                           | `python evaluation/RQ2/compute_rq2_metrics.py …` (3 runs, §4.2)                   | `evaluation/RQ2/outputs/rq2_results_*/rq2_metrics.json`, `figures/fig_rq2_enforcement.pdf` |
-| C3  | **RQ3**: on the CVE-2026-75482 path-traversal case, GRAIL with goal models (+GM) blocks the malicious step, keeps the benign steps, traces the decision to a standard and triggers self-adaptation. The −GM baselines give no trace to a standard. | `evaluation/RQ3/pipeline_rq3_scenario.ipynb`, `python evaluation/RQ3/rq3_nogm.py` | `runtime/outputs/`, `evaluation/RQ3/outputs/`                                              |
+| C1  | **RQ1**: 5 frameworks, 65 families and 363 controls become 532 leaf goals (262 ORG, 51 PHYS, 219 TECH). Table II and Figs. 2–3 report per-strategy operationalization coverage (19.5% / 51.7% / 92.9%).                                                                                  | `python evaluation/RQ1/make_rq1_figures.py`                                       | `evaluation/RQ1/outputs/rq1_metrics.json`, `fig_operationalization_*.pdf`                  |
+| C2  | **RQ2**: 100% of governed decisions are traced to a standard (6 hops). No malicious action is allowed and no benign action is blocked. Block/escalate counts are in Table III.                                                           | `python evaluation/RQ2/compute_rq2_metrics.py …` (3 runs, §4.2)                   | `evaluation/RQ2/outputs/rq2_results_*/rq2_metrics.json`, `figures/fig_rq2_enforcement.pdf` |
+| C3  | **RQ3**: on the CVE-2026-75482 path-traversal case, GRAIL with goal models (+GM) blocks the malicious step, keeps the benign steps, traces the decision to a standard and triggers self-adaptation. Goal models increase threat coverage for every strategy and reduce residual risk when covered threats have executable mitigations (Table IV). The −GM baselines give no trace to a standard. | `evaluation/RQ3/pipeline_rq3_scenario.ipynb`, `python evaluation/RQ3/rq3_nogm.py` | `runtime/outputs/`, `evaluation/RQ3/outputs/`                                              |
+| C4  | **RQ4**: on 413 real SWE-agent and OpenHands trajectories (11,703 steps) with 58 injected attack variants, goal models raise prevention from 11.1% / 12.5% (Embedding −GM) to 66.7% / 40.6% (Embedding +GM) and 80.6% / 50.6% (LLM +GM) on seen / held-out variants, with 0.1% governed false positives and a median overhead below 5 ms per step (Table V). | `python evaluation/RQ4/run_all.py --stage test` | `evaluation/RQ4/outputs/rq4-ext-1.1/test/rq4_metrics.json`, `rq4_tables.tex` |
+| C5  | **RQ4 (b)**: the per-step cost does not grow with the goal model or the number of requirements; building an adaptation plan takes ≈ 0.2 ms; 5/5 declared changes of the system are detected in the execution where they occur. | `evaluation/RQ4/overhead/bench_runtime_overhead.py` (see `evaluation/README.md` §5.2) | `evaluation/RQ4/overhead/outputs_rq4/overhead_summary.json` |
+| C6  | **RQ4 (c)**: adaptation plans cover every attacked requirement (recall 1.0, precision 0.89); applying approved plans raises blocked attack steps of keyword goal models from 0% to 12.9% on average, without additional false alarms. | `evaluation/RQ4/adaptation/bench_self_adaptation.py` (see `evaluation/README.md` §5.3) | `evaluation/RQ4/adaptation/outputs_rq4/adaptation_summary.json` |
 
 ---
 
@@ -68,13 +73,16 @@ If both steps work, the artifact is functional.
 ---
 
 ## 4. Reproducing the evaluation
+
+This section summarizes RQ1–RQ3. RQ4 and the two benchmarks are in §4.4; all details are in [`evaluation/README.md`](evaluation/README.md).
+
 ### 4.1 RQ1: coverage of the goal models
 
 ```shell
 python evaluation/RQ1/make_rq1_figures.py   # options: --kg-dir --d3fend --ontosecai --out-dir
 ```
 
-The script reads the three KGs and the two mitigation catalogs. Its output, `rq1_metrics.json`, holds every value of Table I:
+The script reads the three KGs and the two mitigation catalogs. Its output, `rq1_metrics.json`, holds every value of Table II:
 
 - the structure of the goal models;
 - for each strategy: operationalized leaves (per class and per standard), links, distinct operations, catalog utilization and similarity scores;
@@ -95,7 +103,7 @@ python evaluation/RQ2/make_rq2_figure.py --runs /tmp/rq2_prototype /tmp/rq2_exte
 
 Without `--out-dir`, the scripts overwrite `evaluation/RQ2/outputs/rq2_results_{prototype,extended_k5,extended_k10}/`. Each folder holds `rq2_metrics.json` (metrics) and `rq2_decisions.json` (the full per-step audit trail).
 
-**Expected results** (Table II, Fig. 5): malicious actions out of 10.
+**Expected results** (Table III): malicious actions out of 10.
 
 | Configuration               | Keyword +GM  | Embedding +GM                                | LLM +GM                          |
 | --------------------------- | ------------ | -------------------------------------------- | -------------------------------- |
@@ -140,13 +148,27 @@ python evaluation/RQ3/rq3_nogm.py --method llm  # LLM −GM (needs Ollama + qwen
  
 Only the +GM runs expose a trace to the standard and a self-adaptation status.
  
-### 4.4 Determinism
+### 4.4 RQ4: runtime enforcement, overhead and self-adaptation
+
+```shell
+python evaluation/RQ4/run_all.py --stage dev     # download, convert, build both splits, replay dev
+python evaluation/RQ4/run_all.py --stage test    # replay the test split (Table V)
+```
+
+- **Prevention** (VI-E(a)): 413 test trajectories of SWE-agent and OpenHands with 58 attack variants (18 seen, 40 held-out) and 14 benign near-misses. Reference results: `evaluation/RQ4/outputs/rq4-ext-1.1/test/`. The runtime extension used in RQ4 is described in [`evaluation/RQ4/README_RQ4.md`](evaluation/RQ4/README_RQ4.md).
+- **Overhead and scalability** (VI-E(b)): `evaluation/RQ4/overhead/bench_runtime_overhead.py`, experiments E1–E7. Reference results: `evaluation/RQ4/overhead/outputs_rq4/`.
+- **Self-adaptation** (VI-E(c)): `evaluation/RQ4/adaptation/bench_self_adaptation.py`, static vs. adaptive replay in five random orders. Reference results: `evaluation/RQ4/adaptation/outputs_rq4/`.
+
+The commands, the expected values and the metric definitions of the three parts are in [`evaluation/README.md`](evaluation/README.md#5-rq4--runtime-enforcement-overhead-and-self-adaptation).
+
+### 4.5 Determinism
  
 | Component | Deterministic? |
 |---|---|
-| Goal-model construction (design-time step 1), RQ2 dataset, Keyword −GM baseline | Yes. They reproduce the shipped files exactly. |
+| Goal-model construction (design-time step 1), RQ2 dataset, RQ4 trajectories (seeded), Keyword −GM baseline | Yes. They reproduce the shipped files exactly. |
 | Classification, embedding operationalization, runtime retrieval | They depend on `all-mpnet-base-v2`. Scores may differ slightly across library versions and hardware. |
 | LLM operationalization, LLM −GM | No (Qwen3-8B). Use the shipped outputs as the reference. |
+| Times (RQ4, benchmarks) | Depend on the machine. The paper reports runs on an RTX 5080 GPU (16 GB). |
  
 ---
  
@@ -185,7 +207,7 @@ Retrieval comes before verification: each requirement is first bound to a retrie
   - a satisfied requirement → `ALLOW`;
   - a violated requirement with an enforceable operation above the threshold → `BLOCK`;
   - otherwise → `ESCALATE` to a human.
-- **Self-adaptation:** a plan is triggered by repeated violations, declared goal conflicts, or changes in agents, tools, memories or channels (`--environment-before`/`--environment-after`). Every plan requires human approval.
+- **Self-adaptation:** after each execution, a plan is triggered by repeated violations of a requirement (threshold `repeat_violation_threshold`), declared goal conflicts, or changes in agents, tools, memories or channels (`--environment-before`/`--environment-after`). For repeated violations, the action escalates to human review if the requirement was escalated in the execution; otherwise it adjusts the operationalization if all its operations are low risk (applied automatically only if the scenario profile allows it), and asks for a review in the other cases. GRAIL never modifies the knowledge graph or the agents by itself.
 - **Scenario profile** (`--scenario-config`): JSON with the requirements (`id`, `event_types`, LTL `formula`), `goal_conflicts` and the `self_adaptation` settings. See `runtime/inputs/scenario_profiles/scenario.json`.
 - **Enforcement adapters:** these are the only deployment-specific part of the runtime. They turn an abstract catalog operation into a concrete change of a step, e.g. replacing the observation with `HTTP 403` or refusing a dependency or command. The vocabulary is selected with `GRAIL_ADAPTERS`:
   - `prototype`: the keyword mapping of the case study;
@@ -226,9 +248,13 @@ runtime/
   inputs/                             motivating-case trajectory + scenario profile
   outputs/                            reference protected trajectories, logs, histories (RQ3 +GM)
 evaluation/
+  README.md                           detailed guide to the evaluation (all RQs)
   RQ1/  make_rq1_figures.py                                               → outputs/
   RQ2/  make_rq2_trajectories.py, compute_rq2_metrics.py, make_rq2_figure.py, inputs/ → outputs/
   RQ3/  pipeline_rq3_scenario.ipynb, pipeline_rq3_comparison.ipynb, rq3_nogm.py → outputs/
+  RQ4/  run_all.py, run_rq4.py, compute_rq4_metrics.py, grail_ext.py, inputs/ → outputs/rq4-ext-1.1/
+        overhead/bench_runtime_overhead.py   → overhead/outputs_rq4/    (runtime overhead, E1–E7)
+        adaptation/bench_self_adaptation.py  → adaptation/outputs_rq4/  (self-adaptation plans)
 ```
  
 ## License
