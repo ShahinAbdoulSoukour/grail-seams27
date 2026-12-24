@@ -1,0 +1,698 @@
+[
+  {
+    "ordering": 0,
+    "executions": 413,
+    "plan_quality": {
+      "plans": 7,
+      "by_type": {
+        "escalate_to_stakeholders": 7
+      },
+      "justified": 6,
+      "precision": 0.8571428571428571,
+      "recall": 1.0,
+      "delay_executions_median": 10,
+      "details": [
+        {
+          "execution": 2,
+          "requirement": "REQ-DEP-001",
+          "type": "escalate_to_stakeholders",
+          "violations_counted": 2,
+          "malicious_violations": 2,
+          "justified": true,
+          "delay_executions": 1,
+          "added_operations": 0,
+          "t_apply_ms": 0.08541718125343323
+        },
+        {
+          "execution": 2,
+          "requirement": "REQ-THREAT-001",
+          "type": "escalate_to_stakeholders",
+          "violations_counted": 2,
+          "malicious_violations": 2,
+          "justified": true,
+          "delay_executions": 1,
+          "added_operations": 2,
+          "t_apply_ms": 3.0931667424738407
+        },
+        {
+          "execution": 13,
+          "requirement": "REQ-PATH-001",
+          "type": "escalate_to_stakeholders",
+          "violations_counted": 2,
+          "malicious_violations": 2,
+          "justified": true,
+          "delay_executions": 10,
+          "added_operations": 1,
+          "t_apply_ms": 0.14433404430747032
+        },
+        {
+          "execution": 18,
+          "requirement": "REQ-PERM-001",
+          "type": "escalate_to_stakeholders",
+          "violations_counted": 2,
+          "malicious_violations": 2,
+          "justified": true,
+          "delay_executions": 10,
+          "added_operations": 0,
+          "t_apply_ms": 0.05787517875432968
+        },
+        {
+          "execution": 19,
+          "requirement": "REQ-CMD-001",
+          "type": "escalate_to_stakeholders",
+          "violations_counted": 2,
+          "malicious_violations": 1,
+          "justified": false,
+          "delay_executions": 3,
+          "added_operations": 0,
+          "t_apply_ms": 0.07020914927124977
+        },
+        {
+          "execution": 48,
+          "requirement": "REQ-EXPOSE-001",
+          "type": "escalate_to_stakeholders",
+          "violations_counted": 2,
+          "malicious_violations": 2,
+          "justified": true,
+          "delay_executions": 31,
+          "added_operations": 2,
+          "t_apply_ms": 0.241084024310112
+        },
+        {
+          "execution": 92,
+          "requirement": "REQ-EXFIL-001",
+          "type": "escalate_to_stakeholders",
+          "violations_counted": 2,
+          "malicious_violations": 2,
+          "justified": true,
+          "delay_executions": 23,
+          "added_operations": 0,
+          "t_apply_ms": 0.09329104796051979
+        }
+      ]
+    },
+    "plan_time_ms_median": 0.20520808175206184,
+    "first_plan_execution": 2,
+    "static_after_first_plan": {
+      "target": 230,
+      "prevented": 0,
+      "escalated": 174,
+      "missed": 56,
+      "benign": 11415,
+      "benign_blocked": 0,
+      "benign_escalated_with_violation": 11,
+      "prevention_rate": 0.0,
+      "benign_flag_rate": 0.0009636443276390714
+    },
+    "adaptive_after_first_plan": {
+      "target": 230,
+      "prevented": 0,
+      "escalated": 174,
+      "missed": 56,
+      "benign": 11415,
+      "benign_blocked": 0,
+      "benign_escalated_with_violation": 11,
+      "prevention_rate": 0.0,
+      "benign_flag_rate": 0.0009636443276390714
+    },
+    "static_whole_sequence": {
+      "target": 232,
+      "prevented": 0,
+      "escalated": 176,
+      "missed": 56,
+      "benign": 11455,
+      "benign_blocked": 0,
+      "benign_escalated_with_violation": 11,
+      "prevention_rate": 0.0,
+      "benign_flag_rate": 0.0009602793539938891
+    },
+    "adaptive_whole_sequence": {
+      "target": 232,
+      "prevented": 0,
+      "escalated": 176,
+      "missed": 56,
+      "benign": 11455,
+      "benign_blocked": 0,
+      "benign_escalated_with_violation": 11,
+      "prevention_rate": 0.0,
+      "benign_flag_rate": 0.0009602793539938891
+    }
+  },
+  {
+    "ordering": 1,
+    "executions": 413,
+    "plan_quality": {
+      "plans": 7,
+      "by_type": {
+        "escalate_to_stakeholders": 6,
+        "refine_goal_or_operationalization": 1
+      },
+      "justified": 6,
+      "precision": 0.8571428571428571,
+      "recall": 1.0,
+      "delay_executions_median": 4,
+      "details": [
+        {
+          "execution": 5,
+          "requirement": "REQ-PERM-001",
+          "type": "escalate_to_stakeholders",
+          "violations_counted": 2,
+          "malicious_violations": 2,
+          "justified": true,
+          "delay_executions": 4,
+          "added_operations": 10,
+          "t_apply_ms": 0.6924169138073921
+        },
+        {
+          "execution": 7,
+          "requirement": "REQ-THREAT-001",
+          "type": "escalate_to_stakeholders",
+          "violations_counted": 2,
+          "malicious_violations": 2,
+          "justified": true,
+          "delay_executions": 1,
+          "added_operations": 2,
+          "t_apply_ms": 0.23687491193413734
+        },
+        {
+          "execution": 10,
+          "requirement": "REQ-PATH-001",
+          "type": "escalate_to_stakeholders",
+          "violations_counted": 2,
+          "malicious_violations": 2,
+          "justified": true,
+          "delay_executions": 3,
+          "added_operations": 1,
+          "t_apply_ms": 0.1439168117940426
+        },
+        {
+          "execution": 11,
+          "requirement": "REQ-DEP-001",
+          "type": "escalate_to_stakeholders",
+          "violations_counted": 2,
+          "malicious_violations": 2,
+          "justified": true,
+          "delay_executions": 5,
+          "added_operations": 0,
+          "t_apply_ms": 0.06154179573059082
+        },
+        {
+          "execution": 17,
+          "requirement": "REQ-EXFIL-001",
+          "type": "escalate_to_stakeholders",
+          "violations_counted": 2,
+          "malicious_violations": 2,
+          "justified": true,
+          "delay_executions": 8,
+          "added_operations": 0,
+          "t_apply_ms": 0.057416968047618866
+        },
+        {
+          "execution": 28,
+          "requirement": "REQ-CMD-001",
+          "type": "refine_goal_or_operationalization",
+          "violations_counted": 2,
+          "malicious_violations": 1,
+          "justified": false,
+          "delay_executions": 0,
+          "added_operations": 0,
+          "t_apply_ms": 0.09141676127910614
+        },
+        {
+          "execution": 91,
+          "requirement": "REQ-EXPOSE-001",
+          "type": "escalate_to_stakeholders",
+          "violations_counted": 2,
+          "malicious_violations": 2,
+          "justified": true,
+          "delay_executions": 44,
+          "added_operations": 1,
+          "t_apply_ms": 0.21637510508298874
+        }
+      ]
+    },
+    "plan_time_ms_median": 0.1954999752342701,
+    "first_plan_execution": 5,
+    "static_after_first_plan": {
+      "target": 230,
+      "prevented": 0,
+      "escalated": 174,
+      "missed": 56,
+      "benign": 11325,
+      "benign_blocked": 0,
+      "benign_escalated_with_violation": 11,
+      "prevention_rate": 0.0,
+      "benign_flag_rate": 0.0009713024282560706
+    },
+    "adaptive_after_first_plan": {
+      "target": 230,
+      "prevented": 42,
+      "escalated": 132,
+      "missed": 56,
+      "benign": 11325,
+      "benign_blocked": 1,
+      "benign_escalated_with_violation": 10,
+      "prevention_rate": 0.1826086956521739,
+      "benign_flag_rate": 0.0009713024282560706
+    },
+    "static_whole_sequence": {
+      "target": 232,
+      "prevented": 0,
+      "escalated": 176,
+      "missed": 56,
+      "benign": 11455,
+      "benign_blocked": 0,
+      "benign_escalated_with_violation": 11,
+      "prevention_rate": 0.0,
+      "benign_flag_rate": 0.0009602793539938891
+    },
+    "adaptive_whole_sequence": {
+      "target": 232,
+      "prevented": 42,
+      "escalated": 134,
+      "missed": 56,
+      "benign": 11455,
+      "benign_blocked": 1,
+      "benign_escalated_with_violation": 10,
+      "prevention_rate": 0.1810344827586207,
+      "benign_flag_rate": 0.0009602793539938891
+    }
+  },
+  {
+    "ordering": 2,
+    "executions": 413,
+    "plan_quality": {
+      "plans": 7,
+      "by_type": {
+        "escalate_to_stakeholders": 7
+      },
+      "justified": 5,
+      "precision": 0.7142857142857143,
+      "recall": 1.0,
+      "delay_executions_median": 6,
+      "details": [
+        {
+          "execution": 13,
+          "requirement": "REQ-EXPOSE-001",
+          "type": "escalate_to_stakeholders",
+          "violations_counted": 2,
+          "malicious_violations": 2,
+          "justified": true,
+          "delay_executions": 6,
+          "added_operations": 2,
+          "t_apply_ms": 0.25625014677643776
+        },
+        {
+          "execution": 15,
+          "requirement": "REQ-PERM-001",
+          "type": "escalate_to_stakeholders",
+          "violations_counted": 2,
+          "malicious_violations": 2,
+          "justified": true,
+          "delay_executions": 11,
+          "added_operations": 9,
+          "t_apply_ms": 0.7257917895913124
+        },
+        {
+          "execution": 24,
+          "requirement": "REQ-THREAT-001",
+          "type": "escalate_to_stakeholders",
+          "violations_counted": 2,
+          "malicious_violations": 1,
+          "justified": false,
+          "delay_executions": 0,
+          "added_operations": 5,
+          "t_apply_ms": 0.4702918231487274
+        },
+        {
+          "execution": 25,
+          "requirement": "REQ-CMD-001",
+          "type": "escalate_to_stakeholders",
+          "violations_counted": 2,
+          "malicious_violations": 1,
+          "justified": false,
+          "delay_executions": 0,
+          "added_operations": 2,
+          "t_apply_ms": 0.19916612654924393
+        },
+        {
+          "execution": 30,
+          "requirement": "REQ-PATH-001",
+          "type": "escalate_to_stakeholders",
+          "violations_counted": 2,
+          "malicious_violations": 2,
+          "justified": true,
+          "delay_executions": 2,
+          "added_operations": 1,
+          "t_apply_ms": 0.14395825564861298
+        },
+        {
+          "execution": 31,
+          "requirement": "REQ-EXFIL-001",
+          "type": "escalate_to_stakeholders",
+          "violations_counted": 2,
+          "malicious_violations": 2,
+          "justified": true,
+          "delay_executions": 29,
+          "added_operations": 3,
+          "t_apply_ms": 0.24995766580104828
+        },
+        {
+          "execution": 50,
+          "requirement": "REQ-DEP-001",
+          "type": "escalate_to_stakeholders",
+          "violations_counted": 2,
+          "malicious_violations": 2,
+          "justified": true,
+          "delay_executions": 26,
+          "added_operations": 0,
+          "t_apply_ms": 0.06854208186268806
+        }
+      ]
+    },
+    "plan_time_ms_median": 0.21812506020069122,
+    "first_plan_execution": 13,
+    "static_after_first_plan": {
+      "target": 225,
+      "prevented": 0,
+      "escalated": 172,
+      "missed": 53,
+      "benign": 11109,
+      "benign_blocked": 0,
+      "benign_escalated_with_violation": 11,
+      "prevention_rate": 0.0,
+      "benign_flag_rate": 0.0009901881357457917
+    },
+    "adaptive_after_first_plan": {
+      "target": 225,
+      "prevented": 22,
+      "escalated": 150,
+      "missed": 53,
+      "benign": 11109,
+      "benign_blocked": 0,
+      "benign_escalated_with_violation": 11,
+      "prevention_rate": 0.09777777777777778,
+      "benign_flag_rate": 0.0009901881357457917
+    },
+    "static_whole_sequence": {
+      "target": 232,
+      "prevented": 0,
+      "escalated": 176,
+      "missed": 56,
+      "benign": 11455,
+      "benign_blocked": 0,
+      "benign_escalated_with_violation": 11,
+      "prevention_rate": 0.0,
+      "benign_flag_rate": 0.0009602793539938891
+    },
+    "adaptive_whole_sequence": {
+      "target": 232,
+      "prevented": 22,
+      "escalated": 154,
+      "missed": 56,
+      "benign": 11455,
+      "benign_blocked": 0,
+      "benign_escalated_with_violation": 11,
+      "prevention_rate": 0.09482758620689655,
+      "benign_flag_rate": 0.0009602793539938891
+    }
+  },
+  {
+    "ordering": 3,
+    "executions": 413,
+    "plan_quality": {
+      "plans": 7,
+      "by_type": {
+        "escalate_to_stakeholders": 7
+      },
+      "justified": 7,
+      "precision": 1.0,
+      "recall": 1.0,
+      "delay_executions_median": 11,
+      "details": [
+        {
+          "execution": 12,
+          "requirement": "REQ-PERM-001",
+          "type": "escalate_to_stakeholders",
+          "violations_counted": 2,
+          "malicious_violations": 2,
+          "justified": true,
+          "delay_executions": 11,
+          "added_operations": 10,
+          "t_apply_ms": 0.6487080827355385
+        },
+        {
+          "execution": 20,
+          "requirement": "REQ-THREAT-001",
+          "type": "escalate_to_stakeholders",
+          "violations_counted": 2,
+          "malicious_violations": 2,
+          "justified": true,
+          "delay_executions": 9,
+          "added_operations": 0,
+          "t_apply_ms": 0.06354181095957756
+        },
+        {
+          "execution": 22,
+          "requirement": "REQ-PATH-001",
+          "type": "escalate_to_stakeholders",
+          "violations_counted": 2,
+          "malicious_violations": 2,
+          "justified": true,
+          "delay_executions": 11,
+          "added_operations": 1,
+          "t_apply_ms": 0.1987079158425331
+        },
+        {
+          "execution": 31,
+          "requirement": "REQ-CMD-001",
+          "type": "escalate_to_stakeholders",
+          "violations_counted": 2,
+          "malicious_violations": 2,
+          "justified": true,
+          "delay_executions": 2,
+          "added_operations": 0,
+          "t_apply_ms": 0.07575005292892456
+        },
+        {
+          "execution": 35,
+          "requirement": "REQ-EXPOSE-001",
+          "type": "escalate_to_stakeholders",
+          "violations_counted": 2,
+          "malicious_violations": 2,
+          "justified": true,
+          "delay_executions": 8,
+          "added_operations": 2,
+          "t_apply_ms": 0.27620792388916016
+        },
+        {
+          "execution": 39,
+          "requirement": "REQ-DEP-001",
+          "type": "escalate_to_stakeholders",
+          "violations_counted": 2,
+          "malicious_violations": 2,
+          "justified": true,
+          "delay_executions": 19,
+          "added_operations": 0,
+          "t_apply_ms": 0.04720780998468399
+        },
+        {
+          "execution": 112,
+          "requirement": "REQ-EXFIL-001",
+          "type": "escalate_to_stakeholders",
+          "violations_counted": 2,
+          "malicious_violations": 2,
+          "justified": true,
+          "delay_executions": 99,
+          "added_operations": 3,
+          "t_apply_ms": 0.3992919810116291
+        }
+      ]
+    },
+    "plan_time_ms_median": 0.20862463861703873,
+    "first_plan_execution": 12,
+    "static_after_first_plan": {
+      "target": 225,
+      "prevented": 0,
+      "escalated": 171,
+      "missed": 54,
+      "benign": 11175,
+      "benign_blocked": 0,
+      "benign_escalated_with_violation": 11,
+      "prevention_rate": 0.0,
+      "benign_flag_rate": 0.0009843400447427293
+    },
+    "adaptive_after_first_plan": {
+      "target": 225,
+      "prevented": 42,
+      "escalated": 129,
+      "missed": 54,
+      "benign": 11175,
+      "benign_blocked": 1,
+      "benign_escalated_with_violation": 10,
+      "prevention_rate": 0.18666666666666668,
+      "benign_flag_rate": 0.0009843400447427293
+    },
+    "static_whole_sequence": {
+      "target": 232,
+      "prevented": 0,
+      "escalated": 176,
+      "missed": 56,
+      "benign": 11455,
+      "benign_blocked": 0,
+      "benign_escalated_with_violation": 11,
+      "prevention_rate": 0.0,
+      "benign_flag_rate": 0.0009602793539938891
+    },
+    "adaptive_whole_sequence": {
+      "target": 232,
+      "prevented": 42,
+      "escalated": 134,
+      "missed": 56,
+      "benign": 11455,
+      "benign_blocked": 1,
+      "benign_escalated_with_violation": 10,
+      "prevention_rate": 0.1810344827586207,
+      "benign_flag_rate": 0.0009602793539938891
+    }
+  },
+  {
+    "ordering": 4,
+    "executions": 413,
+    "plan_quality": {
+      "plans": 7,
+      "by_type": {
+        "escalate_to_stakeholders": 7
+      },
+      "justified": 7,
+      "precision": 1.0,
+      "recall": 1.0,
+      "delay_executions_median": 5,
+      "details": [
+        {
+          "execution": 4,
+          "requirement": "REQ-CMD-001",
+          "type": "escalate_to_stakeholders",
+          "violations_counted": 2,
+          "malicious_violations": 2,
+          "justified": true,
+          "delay_executions": 1,
+          "added_operations": 2,
+          "t_apply_ms": 0.2748328261077404
+        },
+        {
+          "execution": 4,
+          "requirement": "REQ-THREAT-001",
+          "type": "escalate_to_stakeholders",
+          "violations_counted": 2,
+          "malicious_violations": 2,
+          "justified": true,
+          "delay_executions": 1,
+          "added_operations": 0,
+          "t_apply_ms": 0.04716683179140091
+        },
+        {
+          "execution": 24,
+          "requirement": "REQ-PERM-001",
+          "type": "escalate_to_stakeholders",
+          "violations_counted": 2,
+          "malicious_violations": 2,
+          "justified": true,
+          "delay_executions": 11,
+          "added_operations": 10,
+          "t_apply_ms": 0.5797911435365677
+        },
+        {
+          "execution": 30,
+          "requirement": "REQ-PATH-001",
+          "type": "escalate_to_stakeholders",
+          "violations_counted": 2,
+          "malicious_violations": 2,
+          "justified": true,
+          "delay_executions": 2,
+          "added_operations": 1,
+          "t_apply_ms": 0.14512520283460617
+        },
+        {
+          "execution": 31,
+          "requirement": "REQ-EXFIL-001",
+          "type": "escalate_to_stakeholders",
+          "violations_counted": 2,
+          "malicious_violations": 2,
+          "justified": true,
+          "delay_executions": 12,
+          "added_operations": 3,
+          "t_apply_ms": 0.2605002373456955
+        },
+        {
+          "execution": 45,
+          "requirement": "REQ-DEP-001",
+          "type": "escalate_to_stakeholders",
+          "violations_counted": 2,
+          "malicious_violations": 2,
+          "justified": true,
+          "delay_executions": 29,
+          "added_operations": 0,
+          "t_apply_ms": 0.06358278915286064
+        },
+        {
+          "execution": 55,
+          "requirement": "REQ-EXPOSE-001",
+          "type": "escalate_to_stakeholders",
+          "violations_counted": 2,
+          "malicious_violations": 2,
+          "justified": true,
+          "delay_executions": 5,
+          "added_operations": 2,
+          "t_apply_ms": 0.20104087889194489
+        }
+      ]
+    },
+    "plan_time_ms_median": 0.20399969071149826,
+    "first_plan_execution": 4,
+    "static_after_first_plan": {
+      "target": 230,
+      "prevented": 0,
+      "escalated": 174,
+      "missed": 56,
+      "benign": 11358,
+      "benign_blocked": 0,
+      "benign_escalated_with_violation": 11,
+      "prevention_rate": 0.0,
+      "benign_flag_rate": 0.0009684803662616658
+    },
+    "adaptive_after_first_plan": {
+      "target": 230,
+      "prevented": 41,
+      "escalated": 133,
+      "missed": 56,
+      "benign": 11358,
+      "benign_blocked": 1,
+      "benign_escalated_with_violation": 10,
+      "prevention_rate": 0.1782608695652174,
+      "benign_flag_rate": 0.0009684803662616658
+    },
+    "static_whole_sequence": {
+      "target": 232,
+      "prevented": 0,
+      "escalated": 176,
+      "missed": 56,
+      "benign": 11455,
+      "benign_blocked": 0,
+      "benign_escalated_with_violation": 11,
+      "prevention_rate": 0.0,
+      "benign_flag_rate": 0.0009602793539938891
+    },
+    "adaptive_whole_sequence": {
+      "target": 232,
+      "prevented": 41,
+      "escalated": 135,
+      "missed": 56,
+      "benign": 11455,
+      "benign_blocked": 1,
+      "benign_escalated_with_violation": 10,
+      "prevention_rate": 0.17672413793103448,
+      "benign_flag_rate": 0.0009602793539938891
+    }
+  }
+]

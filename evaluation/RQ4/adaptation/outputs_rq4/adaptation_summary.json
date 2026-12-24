@@ -1,0 +1,15 @@
+{
+  "orderings": 5,
+  "threshold": 2,
+  "plans_mean": 7,
+  "plan_precision_mean": 0.8857142857142857,
+  "plan_recall_mean": 1.0,
+  "plan_delay_executions_median_mean": 7.2,
+  "plan_time_ms_median_mean": 0.20629148930311203,
+  "prevention_after_first_plan_static_mean": 0.0,
+  "prevention_after_first_plan_adaptive_mean": 0.12906280193236716,
+  "escalated_after_first_plan_static_mean": 173,
+  "escalated_after_first_plan_adaptive_mean": 143.6,
+  "benign_flag_rate_static_mean": 0.0009602793539938891,
+  "benign_flag_rate_adaptive_mean": 0.0009602793539938891
+}
